@@ -1,8 +1,8 @@
 import pytest
 from sqlalchemy.exc import SQLAlchemyError
 
-from t2sql.db import Database, csv_files_to_db, describe_schema
-from t2sql.seed import seed
+from source.txt2sql.db import Database, csv_files_to_db, describe_schema
+from source.txt2sql.seed import seed
 
 
 @pytest.fixture
@@ -59,4 +59,4 @@ def test_missing_db():
 def test_csv_import(tmp_path):
     out = csv_files_to_db({"My Data.csv": b"Order ID,Total $\n1,2.5\n"}, str(tmp_path / "c.db"))
     tables = describe_schema(out)
-    assert tables[0]["table"] == "my_data" and [c["name"] for c in tables[0]["columns"]] == ["order_id", "total"]p
+    assert tables[0]["table"] == "my_data" and [c["name"] for c in tables[0]["columns"]] == ["order_id", "total"]
