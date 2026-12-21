@@ -30,4 +30,4 @@ def test_trailing_semicolon_removed():
 def test_extract_sql_variants():
     assert extract_sql("```sql\nSELECT 1\n```") == "SELECT 1"
     assert extract_sql("<think>hmm</think>\nSELECT 2") == "SELECT 2"
-    assert extract_sql("```\nSELECT 3\n```") == "SELECT 3"~
+    assert extract_sql("```\nSELECT 3\n```") == "SELECT 3"
