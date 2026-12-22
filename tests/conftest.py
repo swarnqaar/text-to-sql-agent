@@ -5,7 +5,7 @@ import pytest
 
 from source.txt2sql.config import Settings
 from source.txt2sql.seed import seed
-#from source.txt2sql.services import build_services
+from source.txt2sql.services import build_services
 
 
 class FakeEmbedder:
@@ -45,7 +45,7 @@ def settings(tmp_path):
         groq_api_key="x", cache_ttl_s=60, schema_top_k=3,
     )
 
-"""
+
 @pytest.fixture
 def make_services(settings):
     created = []
@@ -60,4 +60,3 @@ def make_services(settings):
     yield _make
     for svc in created:
         svc.close()
-"""
