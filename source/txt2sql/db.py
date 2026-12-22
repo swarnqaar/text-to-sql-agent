@@ -11,7 +11,7 @@ from pathlib import Path
 from sqlalchemy import create_engine
 from sqlalchemy.pool import NullPool
 
-from source.txt2sql.safety import make_authorizer
+from safety import make_authorizer
 
 
 @dataclass
