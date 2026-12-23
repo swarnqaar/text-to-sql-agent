@@ -1,0 +1,14 @@
+[
+  {"q": "How many products are in each category?", "sql": "SELECT category, COUNT(*) FROM products GROUP BY category"},
+  {"q": "What is the most expensive product and its price?", "sql": "SELECT name, price FROM products ORDER BY price DESC LIMIT 1"},
+  {"q": "How many orders were placed in 2024?", "sql": "SELECT COUNT(*) FROM orders WHERE order_date >= '2024-01-01' AND order_date < '2025-01-01'"},
+  {"q": "What is the total value of delivered orders?", "sql": "SELECT ROUND(SUM(total_amount), 2) FROM orders WHERE status = 'delivered'"},
+  {"q": "How many customers are from India?", "sql": "SELECT COUNT(*) FROM customers WHERE country = 'India'"},
+  {"q": "How many customers are there in each country?", "sql": "SELECT country, COUNT(*) FROM customers GROUP BY country"},
+  {"q": "What is the average product price in each category?", "sql": "SELECT category, ROUND(AVG(price), 2) FROM products GROUP BY category"},
+  {"q": "How many orders are pending?", "sql": "SELECT COUNT(*) FROM orders WHERE status = 'pending'"},
+  {"q": "What is the earliest customer signup date?", "sql": "SELECT MIN(signup_date) FROM customers"},
+  {"q": "What is the highest order total?", "sql": "SELECT MAX(total_amount) FROM orders"},
+  {"q": "How many distinct customers have placed at least one order?", "sql": "SELECT COUNT(DISTINCT customer_id) FROM orders"},
+  {"q": "How many units of Yoga Mat were sold across all orders?", "sql": "SELECT SUM(oi.quantity) FROM order_items oi JOIN products p ON p.product_id = oi.product_id WHERE p.name = 'Yoga Mat'"}
+]
