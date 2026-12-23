@@ -6,8 +6,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from txt2sql.agent import TextToSQLAgent
-#from txt2sql.audit import AuditLog
-#from txt2sql.cache import TTLCache
+from txt2sql.audit import AuditLog
+from txt2sql.cache import TTLCache
 from txt2sql.config import Settings
 from txt2sql.db import Database
 from txt2sql.embeddings import Embedder
