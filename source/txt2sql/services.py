@@ -11,7 +11,7 @@ from txt2sql.cache import TTLCache
 from txt2sql.config import Settings
 from txt2sql.db import Database
 from txt2sql.embeddings import Embedder
-from txt2sql.examples import load_examples
+from txt2sql.example import load_examples
 from txt2sql.llm import LLM, GroqLLM
 from txt2sql.safety import validate_sql
 from txt2sql.seed import seed
