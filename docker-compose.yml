@@ -1,0 +1,45 @@
+# docker compose up --build       -> API :8000, UI :8501, Qdrant server
+# Requires a .env file (copy .env.example) with GROQ_API_KEY and API_KEYS.
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.12.1
+    restart: unless-stopped
+    volumes: [qdrant_storage:/qdrant/storage]
+
+  api:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      APP_ENV: prod
+      SEED_SAMPLE_DB: "true"          # demo data; mount your own DB at /data and set DB_PATH for real use
+      QDRANT_URL: http://qdrant:6333
+    ports: ["8000:8000"]
+    volumes: [app_data:/data]
+    depends_on: [qdrant]
+
+  ui:
+    build: .
+    restart: unless-stopped
+    command: ["streamlit", "run", "ui/app.py", "--server.port=8501", "--server.address=0.0.0.0"]
+    environment:
+      API_URL: http://api:8000
+      API_KEY: ${UI_API_KEY:-}        # one of the keys listed in API_KEYS
+    ports: ["8501:8501"]
+    healthcheck: { disable: true }
+    depends_on: [api]
+
+  # One-off job for multi-replica deployments: docker compose --profile tools run --rm indexer
+  # (then run the api with AUTO_INDEX=false)
+  indexer:
+    build: .
+    profiles: [tools]
+    command: ["t2sql", "index"]
+    env_file: .env
+    environment: { QDRANT_URL: "http://qdrant:6333" }
+    volumes: [app_data:/data]
+    depends_on: [qdrant]
+
+volumes:
+  app_data:
+  qdrant_storage:
