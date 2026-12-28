@@ -49,3 +49,43 @@ re-indexed automatically; the e-commerce few-shot examples are only used with th
   (the app indexes by itself, so you can also skip step 3 and just run the app).
 - The index is shared per server process, so this setup is meant for a single user, not multi-user hosting.
 - CLI test without the UI: `python agent.py "How many orders were cancelled?"`
+
+
+
+## Docker
+
+- Docker is optional. A `Dockerfile` and `docker-compose.yml` are included for containerized runs.
+- Start with Docker: `docker compose up --build`
+
+## Project layout
+
+- `source/txt2sql/`: core package (LLM, embeddings, vector store, safety checks, database access, services)
+- `ui/app.py`: Streamlit UI
+- `tests/`: pytest suite (agent, API, database, golden and safety tests)
+
+## Installation notes
+
+- Install pinned dependencies with `pip install -r requirements.txt`.
+- For development, install the package in editable mode: `pip install -e ".[all]"`.
+- The first install is slow on Windows because PyTorch is large.
+- Windows activation: `.venv\Scripts\activate`
+
+## Configuration
+
+- All settings come from environment variables or a `.env` file (copy `.env.example`).
+- `GROQ_API_KEY` is required. The app will not start without it.
+- `GROQ_MODEL` defaults to `openai/gpt-oss-120b`.
+- `DB_PATH` sets the SQLite database (default `data/ecommerce.db`).
+- `ALLOWED_TABLES`: comma-separated list of tables the agent may query (default: all).
+- `BLOCKED_COLUMNS`: comma-separated `table.column` pairs hidden from the LLM and from queries.
+- `MAX_ROWS` (default 500) and `QUERY_TIMEOUT_S` (default 10) limit query results and runtime.
+- `SQL_MAX_RETRIES` (default 2) sets how many times the agent tries to fix a failed query.
+- `QDRANT_PATH` uses local Qdrant; set `QDRANT_URL` to use a remote Qdrant server instead.
+
+## Security
+
+- Queries run on a read-only SQLite connection.
+- Only a single `SELECT`/`WITH` statement is allowed; write and admin statements are rejected.
+- Questions longer than `MAX_QUESTION_CHARS` (default 500) are rejected.
+- API access is protected by `API_KEYS`, with rate limiting (`RATE_LIMIT_PER_MIN`, default 30).
+- Every request is recorded in the audit log
