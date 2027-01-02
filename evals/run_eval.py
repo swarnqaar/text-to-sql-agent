@@ -11,9 +11,9 @@ import sys
 import tempfile
 from pathlib import Path
 
-from source.txt2sql.config import get_settings
-from source.txt2sql.seed import seed
-from source.txt2sql.services import build_services
+from txt2sql.config import get_settings
+from txt2sql.seed import seed
+from txt2sql.services import build_services
 
 
 def normalise(rows) -> list:

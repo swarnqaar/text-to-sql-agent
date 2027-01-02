@@ -63,18 +63,17 @@ class LocalBackend:
 def get_backend():
     if API_URL:
         return RemoteBackend()
-    from source.txt2sql.config import get_settings
-    #from source.txt2sql.logging_setup import setup_logging
-    from source.txt2sql.services import build_services
-'''
+    from txt2sql.config import get_settings
+    from txt2sql.logging_setup import setup_logging
+    from txt2sql.services import build_services
+
     settings = get_settings()
     setup_logging(settings.log_level, json_logs=False)
     settings.seed_sample_db = True
     return LocalBackend(build_services(settings))
-'''
 
 def load_upload(backend: LocalBackend, files) -> None:
-    from source.txt2sql.db import csv_files_to_db
+    from txt2sql.db import csv_files_to_db
 
     UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
     target = UPLOAD_DIR / "uploaded.db"
@@ -135,7 +134,7 @@ with st.sidebar:
             except Exception as exc:  # noqa: BLE001
                 st.error(f"Could not load file: {exc}")
         if st.button("Use sample e-commerce DB", use_container_width=True):
-            from source.txt2sql.config import get_settings
+            from txt2sql.config import get_settings
             backend.svc.switch_database(get_settings().db_path)
             ss.messages = []
     st.subheader("Schema")

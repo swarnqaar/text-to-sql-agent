@@ -3,9 +3,9 @@ import math
 
 import pytest
 
-from source.txt2sql.config import Settings
-from source.txt2sql.seed import seed
-from source.txt2sql.services import build_services
+from txt2sql.config import Settings
+from txt2sql.seed import seed
+from txt2sql.services import build_services
 
 
 class FakeEmbedder:

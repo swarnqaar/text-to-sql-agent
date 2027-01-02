@@ -1,6 +1,6 @@
 import pytest
 
-from source.txt2sql.llm import LLMError
+from txt2sql.llm import LLMError
 
 
 def test_retrieval_includes_fk_tables_and_examples(make_services):

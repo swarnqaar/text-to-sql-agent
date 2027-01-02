@@ -3,8 +3,8 @@ import json
 import pytest
 from fastapi.testclient import TestClient
 
-from source.txt2sql.api import create_app
-from source.txt2sql.llm import LLMError
+from txt2sql.api import create_app
+from txt2sql.llm import LLMError
 
 H = {"X-API-Key": "test-key"}
 GOOD = ["```sql\nSELECT COUNT(*) AS n FROM customers\n```", "You have 60 customers."]

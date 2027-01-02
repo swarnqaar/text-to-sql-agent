@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "t2sql"
 version = "1.0.0"
 description = "Production-ready Text-to-SQL agent: Groq + Qdrant RAG + SQLite, with a FastAPI service"
-readme = "README.md"
+readme = "readme.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
 dependencies = [
@@ -29,14 +29,18 @@ dev = ["pytest>=8", "ruff>=0.8"]
 all = ["t2sql[embeddings,ui,dev]"]
 
 [project.scripts]
-t2sql = "t2sql.cli:main"
+t2sql = "txt2sql.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "source"}
 
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["source"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+pythonpath = ["source"]
 
 [tool.ruff]
 line-length = 120

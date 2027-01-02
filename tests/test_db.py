@@ -1,8 +1,8 @@
 import pytest
 from sqlalchemy.exc import SQLAlchemyError
 
-from source.txt2sql.db import Database, csv_files_to_db, describe_schema
-from source.txt2sql.seed import seed
+from txt2sql.db import Database, csv_files_to_db, describe_schema
+from txt2sql.seed import seed
 
 
 @pytest.fixture

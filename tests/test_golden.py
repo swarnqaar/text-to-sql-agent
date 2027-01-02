@@ -1,8 +1,8 @@
 import json
 from pathlib import Path
 
-from source.txt2sql.db import Database
-from source.txt2sql.seed import seed
+from txt2sql.db import Database
+from txt2sql.seed import seed
 
 
 def test_golden_sql_is_valid_and_non_empty(tmp_path):

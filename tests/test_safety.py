@@ -1,6 +1,6 @@
 import pytest
 
-from source.txt2sql.safety import UnsafeSQLError, extract_sql, validate_sql
+from txt2sql.safety import UnsafeSQLError, extract_sql, validate_sql
 
 
 @pytest.mark.parametrize("sql", [
