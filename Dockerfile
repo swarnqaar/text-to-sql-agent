@@ -13,8 +13,8 @@ RUN pip install torch --index-url https://download.pytorch.org/whl/cpu
 COPY requirements.txt .
 RUN pip install -r requirements.txt
 
-COPY pyproject.toml README.md ./
-COPY src ./src
+COPY pyproject.toml readme.md ./
+COPY source ./source
 COPY ui ./ui
 RUN pip install --no-deps .
 
