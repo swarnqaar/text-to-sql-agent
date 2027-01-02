@@ -88,7 +88,7 @@ CI (`.github/workflows/ci.yml`) runs lint + tests on Python 3.11/3.12 and builds
 
 ## Layout
 ```
-src/t2sql/  config · safety · db · store · embeddings · llm · agent · services · api · cli · auth · cache · audit · metrics · seed · examples
+source/txt2sql/  config · safety · db · store · embeddings · llm · agent · services · api · cli · auth · cache · audit · metrics · seed · examples
 ui/app.py   Streamlit (API mode via API_URL, or in-process demo with .db/.csv upload)
 tests/      pytest suite    evals/  golden set + runner    Dockerfile · docker-compose.yml · Makefile
 ```
