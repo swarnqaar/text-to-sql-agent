@@ -5,17 +5,17 @@ import logging
 from dataclasses import dataclass
 from pathlib import Path
 
-from txt2sql.agent import TextToSQLAgent
-from txt2sql.audit import AuditLog
-from txt2sql.cache import TTLCache
-from txt2sql.config import Settings
-from txt2sql.db import Database
-from txt2sql.embeddings import Embedder
-from txt2sql.example import load_examples
-from txt2sql.llm import LLM, GroqLLM
-from txt2sql.safety import validate_sql
-from txt2sql.seed import seed
-from txt2sql.store import VectorStore
+from .agent import TextToSQLAgent
+from .audit import AuditLog
+from .cache import TTLCache
+from .config import Settings
+from .db import Database
+from .embeddings import Embedder
+from .example import load_examples
+from .llm import LLM, GroqLLM
+from .safety import validate_sql
+from .seed import seed
+from .store import VectorStore
 
 logger = logging.getLogger(__name__)
 

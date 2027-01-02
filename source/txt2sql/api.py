@@ -14,12 +14,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
-from txt2sql import __version__, metrics
-from txt2sql.auth import RateLimiter, key_is_valid
-from txt2sql.config import ConfigError, get_settings
-from txt2sql.llm import LLMError
-from txt2sql.logging_setup import request_id_var, setup_logging
-from txt2sql.services import Services, build_services
+from . import __version__, metrics
+from .auth import RateLimiter, key_is_valid
+from .config import ConfigError, get_settings
+from .llm import LLMError
+from .logging_setup import request_id_var, setup_logging
+from .services import Services, build_services
 
 logger = logging.getLogger("txt2sql.api")
 

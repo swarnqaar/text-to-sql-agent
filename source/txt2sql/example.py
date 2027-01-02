@@ -1,5 +1,5 @@
 """Verified few-shot (question, SQL) pairs and loader."""
-from _future_ import annotations
+from __future__ import annotations
 
 import json
 from pathlib import Path

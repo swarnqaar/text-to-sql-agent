@@ -8,7 +8,7 @@ from dataclasses import dataclass, field
 
 from sqlalchemy.exc import SQLAlchemyError
 
-from source.txt2sql.safety import UnsafeSQLError, extract_sql, validate_sql
+from .safety import UnsafeSQLError, extract_sql, validate_sql
 
 logger = logging.getLogger(__name__)
 

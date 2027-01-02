@@ -6,7 +6,7 @@ from typing import Protocol
 
 import groq
 
-from source.txt2sql.config import ConfigError
+from .config import ConfigError
 
 
 class LLMError(RuntimeError):
